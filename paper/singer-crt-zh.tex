@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\newcommand{\shorttitle}{Singer 射影平面量子码的 CRT 联合计数}
+\newcommand{\editionlabel}{研究札记 \enspace / \enspace v1.0.0}
+\input{shared}
+\hypersetup{pdftitle={Singer 射影平面量子码的 CRT 联合计数},pdflang={zh-CN}}
+\linespread{1.10}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\begin{document}
+
+\paperhead{研究札记 \enspace / \enspace 量子纠错}
+ {Singer 射影平面量子码的 CRT 联合计数}
+ {2026 年 12 月 6 日}
+\noindent\textbf{摘要。}
+对 Kulhandjian 与 Hanzo 构造的射影平面稳定子码 $\mathcal Q(p,2)$，本文求出两个校验多项式在不可约因子上同时为零、仅一个为零和都不为零的确切次数，适用于每个奇素数 $p$。关键在于：一个非平凡频率能否保留在乘积的谱中，取决于对应的迹指数加倍时是否恰好发生一次循环进位。按 Frobenius 轨道计数得到四格因子数，按轨道长度加权则得到纯相位错误的综合征空间维数 $1+3(p^2-1)/8$。一个三元例子说明，这个秩与纯相位对易子空间、稳定子子空间的维数是三个不同的量。
+
+\section{从一个边际计数到四个联合计数}
+令 $p$ 为奇素数。按 Singer 的循环标号~\cite{Singer}，射影平面的点对应于 $K^\times/\F_p^\times$，其中 $K=\F_{p^3}$。取本原元 $\alpha\in K$，记点数 $n=p^2+p+1$。对 $j\in\mathbb Z/n\mathbb Z$ 定义
+\[
+ e_j=\ind_{\Tr(\alpha^j)=0},\qquad q_j=\ind_{\Tr(\alpha^{2j})=0}=e_{2j},
+ \qquad \Tr=\Tr_{K/\F_p}.
+\]
+因为 $\alpha^n\in\F_p^\times$，换用同一剩余类的其他代表元不影响判零。令 $R=\F_p[X]/(X^n-1)$，以及 $E=\sum_{j=0}^{n-1}e_jX^j$、$Q=\sum_{j=0}^{n-1}q_jX^j$。我们采用\textbf{首列约定} $C(v)_{ij}=v_{(i-j)\bmod n}$。Kulhandjian 与 Hanzo~\cite{KH} 的\khanchor{S4.E14}{式 (13)--(14)} 给出的校验矩阵为
+\[
+ H=(A\mid H_x),\qquad A=C(e),\qquad H_x=C(q)A.
+\]
+所以 $H_x$ 在系数基下就是 $R$ 中乘以 $U=QE$ 的映射；两个输入首列均不反序。
+因 $p\nmid n$，中国剩余定理（CRT）将 $R$ 分解为各个域 $\F_p[X]/(f)$ 的直积，其中 $f$ 遍历 $X^n-1$ 的首一不可约因子。令 $\tau_f=E\bmod f$、$u_f=U\bmod f$，则该分量的对易条件是 $a_fu_f=b_f\tau_f$。原文的\khanchor{Thmtheorem29}{引理 29} 根据两个系数是否为零分出四种情形，\khanchor{Thmtheorem30}{定理 30} 只数出 $\tau_f=0$ 的因子，\khanchor{Thmremark30}{注 30} 则提出联合计数问题。所引编号均以 arXiv v1 为准。
+
+\begin{theorem}\label{thm}
+对于每个奇素数 $p$，令
+\[
+ \definitions .
+\]
+则四种情形的不可约因子数分别为
+\[
+ \cellarray
+\]
+表中每个因子只计一次。若改按次数加权，则 $\rk_{\F_p}H_x=1+3B$。纯相位错误 $a\in\F_p^n$ 的综合征为 $\pm H_xa$，因而共有 $p^{1+3B}$ 个不同的综合征。
+\end{theorem}
+
+\clearpage
+\section{用三个数位判别频率}
+令 $M=p^3-1=(p-1)n$，取 $\zeta=\alpha^{p-1}$，其阶为 $n$。因 $n\equiv1\bmod p$，$X^n-1$ 的 $n$ 个根 $\zeta^t$ 互异。以下先找出直线指示多项式的非零频率，再问平方映射保留了其中哪些频率。
+
+\begin{lemma}[迹指示函数的谱]\label{trace}
+在 $\F_p$ 中，$E(1)=Q(1)=U(1)=1$。使 $E(\zeta^t)\ne0$ 的非零指数 $t$ 恰构成集合
+\begin{equation}\label{eqS}
+ \supporteq .
+\end{equation}
+其中 $D/(p-1)$ 先做整数除法，再模 $n$ 取剩余类。因此 $|S|=\binom{p+1}{2}$。
+\end{lemma}
+\begin{proof}
+多项式 $Y+Y^p+Y^{p^2}$ 的次数 $p^2<p^3$，故迹是非零线性泛函；即使 $p=3$、$\Tr(1)=0$，结论仍成立。迹核中有 $p^2-1$ 个非零元素，除以每个射影点的 $p-1$ 个代表元，得到 $p+1$ 个点。由于 $n$ 为奇数，坐标加倍是置换。因此 $e,q$ 的整数列和都是 $p+1$，其整数卷积的列和是 $(p+1)^2$；三者模 $p$ 都等于 $1$。
+
+对 $t\ne0$，在 $\sum_j e_j\zeta^{tj}$ 中代入
+$e_j=1-(\alpha^j+\alpha^{pj}+\alpha^{p^2j})^{p-1}$。常数 $1$ 的贡献为零。幂的多项展开式中，三元组 $a+b+c=p-1$ 对应指数 $D=a+bp+cp^2$。因为 $(p-1)\mid D$，相应几何级数
+\[
+ \sum_{j=0}^{n-1}\alpha^{j(D+(p-1)t)}
+\]
+的公比是 $n$ 次单位根。仅当 $D+(p-1)t\equiv0\bmod M$ 时，其和非零，此时等于域中的 $n=1$。不同三元组对应不同的 $p$ 进制数 $0<D<M$，不可能在同一频率相消；而 $(p-1)!/(a!b!c!)$ 也不被 $p$ 整除。这就给出式 \eqref{eqS}。数出总和为 $p-1$ 的三个非负整数的有序分拆即得基数。
+\end{proof}
+
+\begin{lemma}[单次循环进位]\label{carry}
+恰有 $3B$ 个非平凡根满足 $U(\zeta^t)\ne0$。它们是 $t=2s$，其中 $s\in S$ 对应的三元组恰有一个数位大于 $(p-1)/2$。
+\end{lemma}
+\begin{proof}
+以 $k=2j$ 换元得 $Q(\zeta^t)=E(\zeta^{\,2^{-1}t})$，其中 $2^{-1}$ 是模 $n$ 的逆元。因此 $t=2s$ 保留在乘积的谱中当且仅当 $s,2s\in S$，也就是说 $2D\bmod M$ 的三个 $p$ 进制数位之和仍为 $p-1$。这里 $D/(p-1)\not\equiv0\bmod n$，且加倍可逆，故不存在用 $0$ 或 $M$ 表示同一余数的歧义。
+
+写 $p=2h+1$。若各位均不超过 $h$，加倍无进位，数位和为 $4h$。否则，超过 $h$ 的数位唯一，另外两位之和至多 $h-1$。大数位加倍产生一个进位；接收位即使加倍后再加 $1$ 也不会继续进位。最高位的进位因 $p^3\equiv1\bmod M$ 而送回最低位。一次进位使数位和恰好减少 $p-1$，留下 $2h$。大数位的位置有三种，而其值为 $r$ 时，另外两位有 $2h-r+1$ 种排法。所求个数是
+\[
+ \carryn .\qedhere
+\]
+\end{proof}
+
+\clearpage
+\section{从根数得到因子数}
+\begin{proof}[定理 \ref{thm} 的证明]
+每个不可约因子对应于 $t\mapsto pt\bmod n$ 的一个 Frobenius 轨道。由于 $p^3\equiv1\bmod n$，轨道长度只能是 $1$ 或 $3$。不动指数有 $\gcd(n,p-1)=\gcd(3,p-1)=g$ 个，故因子总数是 $g+(n-g)/3=1+2T$。
+
+乘以 $p$ 在引理 \ref{trace} 中循环轮换三个数位，因为 $pD\equiv c+ap+bp^2\bmod M$。
+令 $\delta=\ind_{3\mid p-1}$，则 $g=1+2\delta$。固定三元组须满足 $a=b=c$，所以 $S$ 有 $\delta$ 个不动点，其轨道数为
+\[
+ \frac{|S|+2\delta}{3}
+ =\frac{\binom{p+1}{2}+2\delta}{3}=T.
+\]
+计入 $t=0$，共有 $1+T$ 个因子满足 $\tau_f\ne0$。
+
+引理 \ref{carry} 的每个三元组都有一个特有的大数位，所以轨道长度一定是三。加倍与 Frobenius 可交换且不改变轨道长度。由此，$u_f\ne0$ 的因子包括 $B$ 个三次因子和唯一的一次因子 $X-1$。由 $U=QE$，这 $1+B$ 个因子同时满足 $\tau_f\ne0$。相减即得：仅 $u_f=0$ 的因子有 $T-B$ 个；两个系数同时为零的因子有 $T$ 个。
+
+扩域到 $K$ 后，在全部 $n$ 个根上取值将乘以 $U$ 的映射对角化。非零对角元个数为 $1+3B$。扩域不改变秩，故 $\rk_{\F_p}H_x=1+3B$，综合征个数就是像空间的大小。
+\end{proof}
+
+\section{三元例子：不要混淆三个维数}
+取 $p=3$、$n=13$，以 $Y$ 在模 $Y^3+2Y+1$ 下的剩余类为 $\alpha$。
+首列 $e,q$ 的支集分别是 $\{0,1,3,9\}$ 和 $\{0,7,8,11\}$。记 $C_i$ 为 $i$ 所在的 Frobenius 轨道，$E$ 的非平凡谱支集由 $C_4=\{4,10,12\}$ 和 $C_7=\{7,8,11\}$ 组成。$U$ 中只有 $C_7=2C_4$ 保留下来。因此能以轨道标号区分加倍与逆加倍，单看四格总数却分不出来。四格计数是 $(2,0,1,2)$，而 $\rk H_x=1+3=4$。
+
+记 $V=\operatorname{row}(H)$。循环矩阵可交换，故 $H=A[I\mid C(q)]$，$\dim V=\rk A$。由引理 \ref{trace} 及上面的对角化，$\rk A=1+\binom{p+1}{2}$，与经典的射影平面关联矩阵秩公式~\cite{Smith} 一致。把 $V$ 投影到 $X$ 块所得像的维数是 $\rk H_x$。因此在 $p=3$ 时，
+\[
+\begin{aligned}
+ \dim\ker H_x &=13-4=9 &&\text{（纯相位对易子空间）},\\
+ \dim (V\cap(\F_3^{13}\times\{0\})) &=7-4=3 &&\text{（纯相位稳定子空间）},\\
+ 9-3 &=6 &&\text{（前者模后者所得的商空间）}.
+\end{aligned}
+\]
+这里的 Pauli 标号已略去整体标量相位。文献~\cite{KH} 的 \khanchor{Thmremark17}{arXiv v1 注 17} 将前两个维数都写成 $6$；按同一版本式 (14) 的矩阵定义，等于 $6$ 的是\textbf{商空间}维数。这里并未检验该文命题 20 所讨论的特定 LDS 列向量。
+
+\clearpage
+\section{如何独立复算}
+\href{\repourl/tree/v1.0.0}{配套程序}在 $\F_p$ 上寻找本原三次多项式，直接求两组域迹，再将两个指示列做循环卷积。在这组相同输入上，程序沿两条路径复算四格。
+第一条在每个 Frobenius 轨道取一个根评价 $E,U$。第二条只在 $\F_p[X]$ 中做运算：记 $F=X^n-1$，令 $D_E=\gcd(F,E)$、$D_U=\gcd(F,U)$、$D_0=\gcd(D_E,D_U)$。对 $F$ 的首一因子 $D$，令
+\[
+ \ell(D)=\deg\gcd(D,X^p-X),\qquad
+ c(D)=\ell(D)+\frac{\deg D-\ell(D)}{3}.
+\]
+$\ell(D)$ 数出 $D$ 的一次因子，剩余因子均为互不相同的三次因子，故 $c(D)$ 正是不可约因子数。从 $c(D_0)$ 出发，对 $D_E,D_U$ 的因子集合用容斥即可得到全部四格；秩另由 $n-\deg D_U$ 给出。闭式公式只用于最终比对。
+
+\begin{center}
+\small
+\textbf{表 1.} 十个奇素数的精确复算。$N_{ij}$ 的两位分别指 $\tau_f,u_f$；非零记为 $1$。\\[5pt]
+\exampletable
+\end{center}
+
+以 $p=7$ 为例，固定指数为 $0,19,38$。在 $19$ 处两个系数都为零，在 $38$ 处仅 $u_f$ 为零。测试逐项检查这三个指数与三元例子的轨道，而不只比对汇总数字。另一个测试直接构造三元矩阵，在模 $3$ 下消元，核对 $A,H_x,H$ 的秩分别为 $7,4,7$。复算表 1 与运行测试的命令为：
+\begin{quote}\small\ttfamily
+python verify\_singer.py\\
+python -m unittest discover -s tests -v
+\end{quote}
+
+\noindent\textbf{适用范围。}
+用数位计数研究循环差集的秩已有先例，如特征二下的工作~\cite{EHKX}。本文的单次进位分析同时用到了三次扩域和奇素数下的平方映射。它不涵盖一般素数幂，也不给出最小距离界：分量维数并不决定非平凡逻辑算符代表元的最小重量。有限实例是对证明的检验，而不是一般结论的依据。
+
+{\small\bibliographystyle{unsrt}\bibliography{references}}
+\end{document}

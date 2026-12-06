@@ -1,0 +1,55 @@
+% Shared typesetting, notation and results; both language editions use this file.
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{inkblue}{HTML}{174F5A}
+\definecolor{muted}{HTML}{4D6063}
+\usepackage[unicode,colorlinks=true,allcolors=inkblue,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\hypersetup{pdfauthor={ZoicYC},pdfkeywords={Singer difference set, finite field, quantum stabilizer code, Chinese remainder theorem}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\shorttitle}
+\fancyhead[R]{\small\color{muted}ZoicYC}
+\fancyfoot[L]{\small\color{muted}\editionlabel}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt plus 0.5pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\repourl}{https://github.com/ZoicYC/singer-quantum-code-crt-counts}
+\newcommand{\khanchor}[2]{\href{https://arxiv.org/html/2610.02392v1\##1}{#2}}
+\newcommand{\paperhead}[3]{\thispagestyle{firstpage}\noindent
+  {\small\sffamily\bfseries\color{inkblue}#1}\par\vspace{7pt}
+  \noindent{\LARGE\bfseries #2\par}\vspace{5pt}
+  \noindent{\normalsize ZoicYC}\enspace{\small\color{muted}#3}\par\vspace{5pt}
+  \noindent{\color{inkblue}\rule{\linewidth}{0.6pt}}\par\vspace{5pt}}
+\newcommand{\definitions}{%
+  g=\gcd(3,p-1),\qquad T=\frac{n+2g-3}{6},\qquad B=\frac{p^2-1}{8}}
+\newcommand{\cellarray}{%
+  \begin{array}{c@{\quad}rr}
+  \toprule & u_f=0 & u_f\ne0\\
+  \midrule \tau_f=0 & T & 0\\ \tau_f\ne0 & T-B & 1+B\\
+  \bottomrule
+  \end{array}}
+\newcommand{\supporteq}{%
+ S=\left\{-D/(p-1)\bmod n:\ D=a+bp+cp^2,\quad a+b+c=p-1,\quad a,b,c\ge0\right\}}
+\newcommand{\carryn}{%
+  3\sum_{r=h+1}^{2h}(2h-r+1)=\frac{3h(h+1)}2=3B}
+\input{instances}
+\newcommand{\tablehead}{$p$ & $n$ & $N_{00}$ & $N_{01}$ & $N_{10}$ & $N_{11}$ & $\rk H_x$}
+\newcommand{\exampletable}{%
+ \setlength{\tabcolsep}{2.6pt}%
+ \begin{tabular}{@{}rrrrrrr@{\hspace{5mm}}rrrrrrr@{}}
+ \toprule \tablehead & \tablehead\\
+ \cmidrule(r){1-7}\cmidrule(l){8-14}
+ \instancerows
+ \bottomrule
+ \end{tabular}}

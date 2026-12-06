@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\shorttitle}{Joint CRT counts for the Singer plane code}
+\newcommand{\editionlabel}{Research note \enspace / \enspace v1.0.0}
+\input{shared}
+\hypersetup{pdftitle={Joint CRT counts for the Singer projective-plane quantum code},pdflang={en}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+
+\paperhead{RESEARCH NOTE \enspace / \enspace QUANTUM ERROR CORRECTION}
+ {Joint CRT counts for the Singer\\projective-plane quantum code}
+ {6 December 2026}
+\noindent\textbf{Abstract.}
+For the projective-plane stabilizer code $\mathcal Q(p,2)$ of Kulhandjian and Hanzo,
+we count the irreducible factors on which its two check polynomials vanish jointly,
+for every odd prime $p$. The key observation is that a nontrivial frequency survives
+both checks precisely when doubling a trace exponent produces one cyclic base-$p$
+carry. Counting the resulting Frobenius orbits gives the four component counts;
+weighting the surviving orbits by their degrees gives the phase-syndrome rank
+$1+3(p^2-1)/8$. A ternary example distinguishes this rank from two different
+null-space dimensions.
+
+\section{The counting problem}
+In Singer's cyclic labelling of the projective plane~\cite{Singer}, the points are
+the classes of $K^\times/\F_p^\times$, where $K=\F_{p^3}$. Fix a primitive element
+$\alpha\in K$ and put $n=p^2+p+1$. For $j\in\mathbb Z/n\mathbb Z$ define
+\[
+ e_j=\ind_{\Tr(\alpha^j)=0},\qquad
+ q_j=\ind_{\Tr(\alpha^{2j})=0}=e_{2j},\qquad \Tr=\Tr_{K/\F_p}.
+\]
+The tests are well defined since $\alpha^n\in\F_p^\times$. Write $E=\sum_{j=0}^{n-1}e_jX^j$
+and $Q=\sum_{j=0}^{n-1}q_jX^j$ in $R=\F_p[X]/(X^n-1)$.
+We use the \emph{first-column} convention $C(v)_{ij}=v_{i-j\bmod n}$.
+In the construction of Kulhandjian and Hanzo~\cite{KH},
+\khanchor{S4.E14}{Eqs.~(13)--(14)}, the check matrix is
+\[
+ H=(A\mid H_x),\qquad A=C(e),\qquad H_x=C(q)A.
+\]
+Multiplication by $U=QE$ in $R$ therefore represents $H_x$; neither input
+column is reversed. Since $p\nmid n$, the Chinese remainder theorem (CRT)
+identifies $R$ with the product of the fields $\F_p[X]/(f)$ over the monic
+irreducibles $f\mid X^n-1$. Put $\tau_f=E\bmod f$ and $u_f=U\bmod f$.
+The centralizer condition in each field
+is $a_fu_f=b_f\tau_f$. The authors' \khanchor{Thmtheorem29}{Lemma~29} lists
+four cases; their \khanchor{Thmtheorem30}{Theorem~30} counts the factors with
+$\tau_f=0$. Their \khanchor{Thmremark30}{Remark~30} asks for the joint counts.
+All such locators refer to the arXiv v1 text.
+
+\begin{theorem}\label{thm}
+For every odd prime $p$, put
+\[
+ \definitions .
+\]
+The numbers of irreducible factors in the four cases are
+\[
+ \cellarray
+\]
+Each factor counts once. By contrast, $\rk_{\F_p}H_x=1+3B$: a phase-only
+error $a\in\F_p^n$ has syndrome $\pm H_x a$, so the number of distinct
+phase-only syndromes is $p^{1+3B}$.
+\end{theorem}
+
+\clearpage
+\section{A spectral test with three digits}
+Set $M=p^3-1=(p-1)n$ and $\zeta=\alpha^{p-1}$, of order $n$.
+Label the roots of $X^n-1$ by $\zeta^t$. Since $n\equiv1\bmod p$, they are distinct.
+We first determine where the line indicator is nonzero and then ask which of those
+frequencies the quadric retains.
+
+\begin{lemma}[Trace spectrum]\label{trace}
+$E(1)=Q(1)=U(1)=1$ in $\F_p$. The set $S$ of nonzero exponents $t$ for which
+$E(\zeta^t)\ne0$ is
+\begin{equation}\label{eqS}
+ \supporteq .
+\end{equation}
+The digits $a,b,c$ are integers; $D/(p-1)$ is divided in the integers before
+reduction modulo $n$.
+In particular, $|S|=\binom{p+1}{2}$.
+\end{lemma}
+\begin{proof}
+The trace polynomial $Y+Y^p+Y^{p^2}$ has degree $p^2<p^3$, so the trace is a
+nonzero linear functional even for $p=3$. Its kernel contains $p^2-1$ nonzero
+elements, giving $(p^2-1)/(p-1)=p+1$ projective points. Doubling permutes the
+indices since $n$ is odd. Thus both integer column sums are $p+1$; the sum of
+their integer convolution is $(p+1)^2$. All three reduce to $1$ in $\F_p$.
+
+For $t\ne0$, insert $e_j=1-(\alpha^j+\alpha^{pj}+\alpha^{p^2j})^{p-1}$
+in $\sum_j e_j\zeta^{tj}$. The constant $1$ sums to zero.
+A multinomial term indexed by $a+b+c=p-1$ has exponent $D=a+bp+cp^2$.
+As $p-1$ divides $D$, the ratio in
+\[
+ \sum_{j=0}^{n-1}\alpha^{j(D+(p-1)t)}
+\]
+is an $n$th root of unity. The sum is zero unless $D+(p-1)t\equiv0\bmod M$,
+when it is $n=1$ in the field. The triples give distinct integers $0<D<M$ by
+base-$p$ uniqueness, so at most one term contributes at each $t$. Its coefficient
+is nonzero: none of $(p-1)!,a!,b!,c!$ is divisible by $p$. This proves
+\eqref{eqS}; stars and bars gives its cardinality.
+\end{proof}
+
+\begin{lemma}[One cyclic carry]\label{carry}
+Exactly $3B$ nontrivial roots have $U(\zeta^t)\ne0$. They have the form $t=2s$,
+where the triple for $s\in S$ has one digit exceeding $(p-1)/2$.
+\end{lemma}
+\begin{proof}
+Changing variables $k=2j$ gives $Q(\zeta^t)=E(\zeta^{\,2^{-1}t})$, with
+$2^{-1}$ taken modulo $n$. Thus $t=2s$ survives the product precisely when
+$s,2s\in S$. Equivalently, the base-$p$ digits of $2D\bmod M$ must sum to $p-1$.
+There is no zero-representative ambiguity: $D/(p-1)\not\equiv0\bmod n$ and
+doubling is invertible.
+
+Write $p=2h+1$. If all three digits are at most $h$, doubling has no carry and
+their sum becomes $4h$. Otherwise just one digit exceeds $h$; the other two
+sum to at most $h-1$. Its carry cannot propagate, since even the receiving
+digit doubles to at most $2h-2$. A top-place carry returns to the units place
+because $p^3\equiv1\bmod M$. The single carry reduces the sum by $p-1$,
+leaving $2h$. There are three choices of position and $2h-r+1$ choices for
+the other digits when the large digit is $r$. The number of survivors is
+\[
+ \carryn .\qedhere
+\]
+\end{proof}
+
+\clearpage
+\section{From roots to factors}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The irreducible factors correspond to orbits of $t\mapsto pt\bmod n$. Their
+sizes are one or three since $p^3\equiv1\bmod n$. Exactly
+$\gcd(n,p-1)=\gcd(3,p-1)=g$ exponents are fixed, so the total number of factors
+is $g+(n-g)/3=1+2T$.
+
+On the triples of Lemma~\ref{trace}, multiplication by $p$ rotates the digits:
+$pD\equiv c+ap+bp^2\bmod M$. Put $\delta=\ind_{3\mid p-1}$, so $g=1+2\delta$.
+A fixed triple has $a=b=c$; hence $S$ has $\delta$ fixed points and
+\[
+ \frac{|S|+2\delta}{3}
+ =\frac{\binom{p+1}{2}+2\delta}{3}=T
+\]
+orbits. Including $t=0$, precisely $1+T$ factors have $\tau_f\ne0$.
+
+Every triple in Lemma~\ref{carry} has a unique large digit, so its orbit has
+size three. Doubling commutes with Frobenius and preserves orbit size. Thus
+$u_f\ne0$ on $B$ cubic factors and the single linear factor $X-1$.
+As $U=QE$, all $1+B$ of these also have $\tau_f\ne0$. Subtraction gives
+$T-B$ factors with $\tau_f\ne0,u_f=0$ and $T$ with both zero.
+
+After extending scalars to $K$, evaluation at the $n$ roots identifies
+multiplication by $U$ with a diagonal map. Its rank is the number of nonzero
+entries, $1+3B$, unchanged by field extension. The syndrome count follows by
+taking the size of the image over $\F_p$.
+\end{proof}
+
+\section{The ternary case: three dimensions, not one}
+Let $p=3$, $n=13$ and use the residue of $Y$ modulo $Y^3+2Y+1$ as $\alpha$.
+The supports of the first columns $e,q$ are $\{0,1,3,9\}$ and $\{0,7,8,11\}$.
+Writing $C_i$ for the Frobenius orbit of $i$, the nontrivial $E$-support is
+$C_4=\{4,10,12\}$ and $C_7=\{7,8,11\}$. Only $C_7=2C_4$ survives in $U$.
+This distinguishes doubling from inverse doubling, which aggregate counts
+alone do not. The four counts are $(2,0,1,2)$, whereas $\rk H_x=1+3=4$.
+
+To see what this means for phase-only errors, let $V=\operatorname{row}(H)$.
+The circulants commute, so $H=A[I\mid C(q)]$ and $\dim V=\rk A$.
+Lemma~\ref{trace} gives $\rk A=1+\binom{p+1}{2}$ by the same evaluation
+argument, recovering the classical plane rank~\cite{Smith}. Projection of $V$
+onto its $X$ block has image of dimension $\rk H_x$. Hence at $p=3$,
+\[
+\begin{aligned}
+ \dim\ker H_x &=13-4=9 &&\text{(phase-only centralizer)},\\
+ \dim (V\cap(\F_3^{13}\times\{0\})) &=7-4=3 &&\text{(phase-only stabilizer)},\\
+ 9-3 &=6 &&\text{(centralizer modulo stabilizer, phase-only).}
+\end{aligned}
+\]
+Here Pauli labels are taken modulo scalar phases. The first two dimensions are
+both reported as six in \cite{KH}, \khanchor{Thmremark17}{arXiv v1, Remark~17};
+for the matrix in its Eq.~(14), six is the \emph{quotient} dimension.
+This comparison does not test Proposition~20 concerning particular LDS columns.
+
+\clearpage
+\section{Reproducible finite checks}
+The \href{\repourl/tree/v1.0.0}{companion code} constructs a primitive cubic
+over $\F_p$, evaluates the two field traces and convolves their indicator columns.
+It then counts the cells in two ways from these same columns. The first evaluates
+$E,U$ at one root of each Frobenius orbit. The second works entirely in $\F_p[X]$:
+put $F=X^n-1$, $D_E=\gcd(F,E)$, $D_U=\gcd(F,U)$ and $D_0=\gcd(D_E,D_U)$.
+For any monic divisor $D$ of $F$, write
+\[
+ \ell(D)=\deg\gcd(D,X^p-X),\qquad
+ c(D)=\ell(D)+\frac{\deg D-\ell(D)}{3}.
+\]
+Indeed, $\ell(D)$ is the number of its linear factors and all its remaining
+factors are distinct cubics. Inclusion--exclusion on the factor sets of
+$D_E,D_U$ gives all four cells, starting with $c(D_0)$; independently the rank
+is $n-\deg D_U$. The closed forms are used only for the final comparison.
+
+\begin{center}
+\small
+\textbf{Table 1.} Exact counts. In $N_{ij}$ a bit is 1 for a nonzero residue,
+in the order $(\tau_f,u_f)$.\\[5pt]
+\exampletable
+\end{center}
+
+For $p=7$ the fixed exponents are $0,19,38$. The last two belong to different
+cells: both residues vanish at $19$, while only $u_f$ vanishes at $38$.
+The tests check these labels and the ternary orbits individually. A separate
+elimination test forms the ternary matrices explicitly and verifies the ranks
+of $A,H_x,H$ as $7,4,7$. To reproduce Table~1 and run the tests:
+\begin{quote}\small\ttfamily
+python verify\_singer.py\\
+python -m unittest discover -s tests -v
+\end{quote}
+
+\noindent\textbf{Scope.}
+Digit counts also occur in the study of ranks of other cyclic difference sets,
+for example in characteristic two~\cite{EHKX}. The single-carry argument here
+uses both the cubic extension and the odd-prime square decimation. It gives
+neither a result for general prime powers nor a minimum-distance bound:
+component dimensions do not determine the least weight of a nontrivial logical
+representative. The finite checks supplement the proof; they do not replace it.
+
+{\small\bibliographystyle{unsrt}\bibliography{references}}
+\end{document}
